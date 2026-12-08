@@ -1,56 +1,37 @@
-# Welcome to your Expo app 👋
+# TasksHub
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native mobile application built with **Expo** and **TypeScript** for **Practical Tutorial 07 (Persistent Storage & Local Notifications)** — Department of Statistics & Computer Science, University of Kelaniya.
 
-## Get started
+## Overview
 
-1. Install dependencies
+**TasksHub** demonstrates how to persist user data locally on a mobile device, trigger immediate local notifications, navigate using hybrid file-based routing, and pick profile images from the device gallery.
 
-   ```bash
-   npm install
-   ```
+## Key Features
 
-2. Start the app
+- **Hybrid File-Based Navigation (Expo Router):**
+  - **Bottom Tabs (`(tabs)/`):** Switches seamlessly between the **Dashboard** and **Profile** screens.
+  - **Modal Stack (`add-task.tsx`):** Opens the **Add New Task** form as a modal screen over the tabs.
+- **Persistent Local Storage (`AsyncStorage`):**
+  - Stores, retrieves, and updates task lists (`tasks`) and student profile details (`studentProfile`) locally using `JSON.stringify()` and `JSON.parse()`.
+  - Automatically refreshes the Dashboard task list on focus via `useFocusEffect`.
+  - Includes a **Clear All Tasks** option to wipe all stored local data (`AsyncStorage.clear()`).
+- **Local Device Notifications (`expo-notifications`):**
+  - Triggers an immediate foreground notification whenever a new task is saved.
+- **Profile Image Selection (`expo-image-picker`):**
+  - Requests media library permissions and allows users to select and crop a square (`1:1`) avatar from their device gallery, saving the image URI persistently.
 
-   ```bash
-   npx expo start
-   ```
+## Project Structure
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```text
+TasksHub/
+├── Output_Screens/          # Output UI & Image Picker screenshots
+├── src/
+│   └── app/
+│       ├── _layout.tsx      # Root Stack layout & foreground notification handler
+│       ├── add-task.tsx     # Modal screen to add tasks & schedule notifications
+│       └── (tabs)/
+│           ├── _layout.tsx  # Bottom tab navigation with MaterialCommunityIcons
+│           ├── index.tsx    # Dashboard screen displaying saved tasks
+│           └── profile.tsx  # Profile screen with Image Picker & storage reset
+├── package.json
+└── README.md
